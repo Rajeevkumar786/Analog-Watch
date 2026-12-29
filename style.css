@@ -9,89 +9,178 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #2a083d;
-  z-index: -1;
+  background: radial-gradient(circle at top, #3e1158 0%, #1c052b 65%, #11021c 100%);
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+}
+
+.watch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
 .clock {
-  width: 350px;
-  height: 350px;
-  background: url("./assets/clock.png");
-  background-size: cover;
+  position: relative;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #241038 0%, #11071e 72%, #090311 100%);
+  border: 6px solid #091921;
+  box-shadow:
+    0 -12px 24px rgba(255, 255, 255, 0.1),
+    inset 0 -10px 20px rgba(255, 255, 255, 0.05),
+    0 18px 36px rgba(0, 0, 0, 0.55),
+    inset 0 12px 24px rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
-  border: 4px solid #091921;
-  box-shadow:
-    0 -15px 15px rgba(255, 255, 255, 0.25),
-    inset 0 -15px 15px rgba(255, 255, 255, 0.05),
-    0 15px 15px rgba(0, 0, 0, 0.3),
-    inset 0 15px 15px rgba(0, 0, 0, 0.3);
 }
 
-.clock::before {
+.dial-marks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.tick {
+  position: absolute;
+  inset: 8px;
+  transform: rotate(calc(var(--i) * 6deg));
+  text-align: center;
+}
+
+.tick::before {
   content: "";
+  display: inline-block;
+  width: 2px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(203, 213, 225, 0.35);
+}
+
+.tick.major::before {
+  width: 3px;
+  height: 13px;
+  background: #38bdf8;
+}
+
+.numerals {
   position: absolute;
-  width: 15px;
-  height: 15px;
-  background: #848484;
-  border: 2px solid #fff;
-  z-index: 10;
+  inset: 24px;
   border-radius: 50%;
 }
 
-.hour,
-.min,
-.sec {
+.numerals span {
   position: absolute;
+  inset: 0;
+  text-align: center;
+  transform: rotate(calc(var(--n) * 30deg));
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1;
 }
 
-.hour,
-.hr {
-  width: 160px;
-  height: 160px;
+.numerals span::before {
+  display: none;
 }
 
-.min,
-.mn {
-  height: 190px;
+.hand {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .hr,
 .mn,
 .sc {
+  position: relative;
   display: flex;
   justify-content: center;
   border-radius: 50%;
 }
 
+.hour,
+.hr {
+  width: 170px;
+  height: 170px;
+}
+
+.minute,
+.mn {
+  width: 220px;
+  height: 220px;
+}
+
+.second,
+.sc {
+  width: 260px;
+  height: 260px;
+}
+
 .hr::before {
   content: "";
   position: absolute;
-  width: 8px;
-  height: 80px;
-  background: #848484;
-  z-index: 1;
+  width: 7px;
+  height: 85px;
+  background: #e2e8f0;
   border-radius: 6px 6px 0 0;
+  z-index: 2;
 }
 
 .mn::before {
   content: "";
   position: absolute;
   width: 4px;
-  height: 90px;
-  background: #d6d6d6;
-  z-index: 2;
+  height: 110px;
+  background: #94a3b8;
   border-radius: 6px 6px 0 0;
+  z-index: 3;
 }
 
 .sc::before {
   content: "";
   position: absolute;
   width: 2px;
-  height: 150px;
+  height: 145px;
   background: #ff6767;
-  z-index: 3;
-  border-radius: 6px 6px 0 0;
+  border-radius: 6px;
+  z-index: 4;
+}
+
+.center-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 3px solid #ff6767;
+  z-index: 10;
+}
+
+.digital-time {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .clock {
+    width: 290px;
+    height: 290px;
+  }
+  .hour, .hr { width: 140px; height: 140px; }
+  .minute, .mn { width: 184px; height: 184px; }
+  .second, .sc { width: 220px; height: 220px; }
+  .hr::before { height: 70px; }
+  .mn::before { height: 92px; }
+  .sc::before { height: 122px; }
 }
