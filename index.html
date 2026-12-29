@@ -7,16 +7,35 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="clock">
-      <div class="hour" id="hour">
-        <div class="hr" id="hr"></div>
+    <div class="watch-wrap">
+      <div class="clock" aria-label="Analog clock">
+        <div class="dial-marks" id="dialMarks" aria-hidden="true"></div>
+        <div class="numerals" aria-hidden="true">
+          <span style="--n:1">1</span>
+          <span style="--n:2">2</span>
+          <span style="--n:3">3</span>
+          <span style="--n:4">4</span>
+          <span style="--n:5">5</span>
+          <span style="--n:6">6</span>
+          <span style="--n:7">7</span>
+          <span style="--n:8">8</span>
+          <span style="--n:9">9</span>
+          <span style="--n:10">10</span>
+          <span style="--n:11">11</span>
+          <span style="--n:12">12</span>
+        </div>
+        <div class="hand hour" id="hour">
+          <div class="hr" id="hr"></div>
+        </div>
+        <div class="hand minute" id="minute">
+          <div class="mn" id="mn"></div>
+        </div>
+        <div class="hand second" id="second">
+          <div class="sc" id="sc"></div>
+        </div>
+        <div class="center-pin" aria-hidden="true"></div>
       </div>
-      <div class="hand minute" id="minute">
-        <div class="mn" id="mn"></div>
-      </div>
-      <div class="hand second" id="second">
-        <div class="sc" id="sc"></div>
-      </div>
+      <div class="digital-time" id="digitalTime">--:--:--</div>
     </div>
     <script src="script.js"></script>
   </body>
